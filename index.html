@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FOUWAD — Futuristic Football Kit Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 3D receding pitch grid background -->
+  <div class="pitch-3d-bg" aria-hidden="true">
+    <div class="pitch-3d-inner">
+      <div class="pitch-3d-plane"></div>
+    </div>
+    <div class="pitch-3d-fade"></div>
+  </div>
+  <!-- ========== LOADING SCREEN ========== -->
+  <div id="loader" class="loader">
+    <div class="loader-bg"></div>
+    <div class="loader-content">
+      <div class="loader-jersey">
+        <svg viewBox="0 0 120 140" class="jersey-svg">
+          <defs>
+            <linearGradient id="jerseyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#a855f7" />
+              <stop offset="100%" style="stop-color:#7c3aed" />
+            </linearGradient>
+            <filter id="jerseyGlow">
+              <feGaussianBlur stdDeviation="2" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+          <path d="M60 5 L95 25 L95 55 L85 65 L85 135 L35 135 L35 65 L25 55 L25 25 Z" fill="url(#jerseyGrad)" filter="url(#jerseyGlow)" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" />
+          <path d="M60 35 L75 42 L75 58 L60 65 L45 58 L45 42 Z" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="2" />
+          <line x1="60" y1="65" x2="60" y2="95" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" />
+        </svg>
+      </div>
+      <div class="loader-ball">
+        <div class="football">
+          <div class="ball-panel p1"></div>
+          <div class="ball-panel p2"></div>
+          <div class="ball-panel p3"></div>
+          <div class="ball-panel p4"></div>
+          <div class="ball-panel p5"></div>
+        </div>
+      </div>
+      <div class="loader-particles" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <h1 class="loader-title">
+        <span class="loader-title-main">FOUWAD</span>
+        <span class="loader-title-sub">JERSEYS</span>
+      </h1>
+      <div class="loader-bar">
+        <div class="loader-progress"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MAIN SITE ========== -->
+  <div id="main-site" class="main-site hidden">
+    <!-- Football gloves -->
+    <div class="float-gloves" aria-hidden="true">
+      <div class="float-glove float-glove-right">
+        <svg class="glove-svg" viewBox="0 0 60 80" fill="none"><defs><linearGradient id="gloveGrad2" x1="100%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#a855f7"/><stop offset="100%" stop-color="#6d28d9"/></linearGradient></defs><path d="M50 5 L10 10 L8 75 L25 78 L52 72 Z" fill="url(#gloveGrad2)" stroke="rgba(255,255,255,0.3)" stroke-width="1"/><path d="M45 25 L35 28 L32 65 L42 62 Z" fill="rgba(0,0,0,0.2)"/><path d="M40 15 L30 18 L28 25 L38 22 Z" fill="rgba(0,0,0,0.15)"/></svg>
+      </div>
+    </div>
+    <!-- Top marquee (Moblinks-style) -->
+    <div class="marquee-wrap marquee-top">
+      <div class="marquee-inner">
+        <div class="marquee-track">
+          <span>WEAR THE LEGEND</span>
+          <span class="marquee-sep">—</span>
+          <span>PREMIUM JERSEYS</span>
+          <span class="marquee-sep">—</span>
+          <span>WEAR THE LEGEND</span>
+          <span class="marquee-sep">—</span>
+          <span>PREMIUM JERSEYS</span>
+          <span class="marquee-sep">—</span>
+        </div>
+        <div class="marquee-track" aria-hidden="true">
+          <span>WEAR THE LEGEND</span>
+          <span class="marquee-sep">—</span>
+          <span>PREMIUM JERSEYS</span>
+          <span class="marquee-sep">—</span>
+          <span>WEAR THE LEGEND</span>
+          <span class="marquee-sep">—</span>
+          <span>PREMIUM JERSEYS</span>
+          <span class="marquee-sep">—</span>
+        </div>
+      </div>
+    </div>
+    <header class="header">
+      <a href="#" class="logo">
+        <span class="logo-text">FOUWAD</span>
+      </a>
+      <nav class="nav">
+        <a href="#hero">Home</a>
+        <a href="#shop">Shop</a>
+        <a href="#collections">Collections</a>
+        <a href="#about">About</a>
+      </nav>
+      <button type="button" class="cart-trigger" id="cartTrigger" aria-label="Open cart">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </header>
+
+    <section id="hero" class="hero">
+      <div class="hero-bg">
+        <div class="hero-blob hero-blob-1"></div>
+        <div class="hero-blob hero-blob-2"></div>
+        <div class="hero-blob hero-blob-3"></div>
+        <div class="hero-grid"></div>
+        <div class="hero-glow hero-glow-1"></div>
+        <div class="hero-glow hero-glow-2"></div>
+        <!-- Animated storm-like vortex (center) -->
+        <div class="hero-storm" aria-hidden="true">
+          <div class="hero-storm-outer"></div>
+          <div class="hero-storm-vortex"></div>
+          <div class="hero-storm-eye"></div>
+        </div>
+      </div>
+      <div class="hero-content">
+        <span class="hero-badge">Limited drop — New arrivals</span>
+        <p class="hero-tag">FUTURE OF THE GAME</p>
+        <h2 class="hero-title">Wear the <span class="highlight gradient-text">legend</span></h2>
+        <p class="hero-desc">Premium football jerseys. Limited drops. Built for the next generation.</p>
+        <a href="#shop" class="btn btn-primary">Explore Jerseys</a>
+        <p class="hero-scroll-hint">Scroll to discover</p>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-jersey-display">
+          <div class="jersey-card jersey-featured">
+            <div class="jersey-card-bg"></div>
+            <span class="jersey-number">10</span>
+            <span class="jersey-name">LEGEND</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="shop" class="shop">
+      <div class="container">
+        <h2 class="section-headline">Grab the kit</h2>
+        <p class="section-badge">CERTIFIED <strong>PREMIUM KIT®</strong> JERSEYS</p>
+        <h3 class="section-title">
+          <span class="section-title-line"></span>
+          SHOP JERSEYS
+        </h3>
+        <div class="collection-filter" id="collectionFilter">
+          <button type="button" class="active" data-filter="All">All</button>
+          <button type="button" data-filter="Elite">Elite</button>
+          <button type="button" data-filter="Retro">Retro</button>
+          <button type="button" data-filter="National">National</button>
+        </div>
+        <div class="product-grid" id="productGrid">
+          <!-- Products injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <section id="collections" class="collections">
+      <div class="container">
+        <h2 class="section-title">
+          <span class="section-title-line"></span>
+          COLLECTIONS
+        </h2>
+        <div class="collection-cards">
+          <div class="collection-card" style="--accent:#a855f7">
+            <div class="collection-card-bg"></div>
+            <h3>ELITE</h3>
+            <p>Pro-level kits</p>
+          </div>
+          <div class="collection-card" style="--accent:#7c3aed">
+            <div class="collection-card-bg"></div>
+            <h3>RETRO</h3>
+            <p>Classic designs</p>
+          </div>
+          <div class="collection-card" style="--accent:#6d28d9">
+            <div class="collection-card-bg"></div>
+            <h3>NATIONAL</h3>
+            <p>Country pride</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <div class="container">
+        <div class="about-inner">
+          <h2 class="section-title light">
+            <span class="section-title-line"></span>
+            ABOUT FOUWAD
+          </h2>
+          <p class="about-text">We fuse cutting-edge design with premium materials. Every jersey is a statement — for the pitch, the streets, and the future.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact strip (Moblinks hotline-style) -->
+    <section class="contact-strip">
+      <div class="container">
+        <p class="contact-strip-text">Need help choosing your kit?</p>
+        <a href="tel:+233000000000" class="contact-strip-link">Call / WhatsApp — 24/7 FOUWAD hotline</a>
+      </div>
+    </section>
+
+    <!-- Social marquee -->
+    <div class="marquee-wrap marquee-social">
+      <div class="marquee-inner marquee-inner--social">
+        <div class="marquee-track marquee-track--social">
+          <span>LINK WITH FOUWAD</span>
+          <span class="marquee-dot">•</span>
+          <span>LINK WITH FOUWAD</span>
+          <span class="marquee-dot">•</span>
+          <span>LINK WITH FOUWAD</span>
+          <span class="marquee-dot">•</span>
+          <span>LINK WITH FOUWAD</span>
+          <span class="marquee-dot">•</span>
+        </div>
+        <div class="marquee-track marquee-track--social" aria-hidden="true">
+          <span>LINK WITH FOUWAD</span>
+          <span class="marquee-dot">•</span>
+          <span>LINK WITH FOUWAD</span>
+          <span class="marquee-dot">•</span>
+          <span>LINK WITH FOUWAD</span>
+          <span class="marquee-dot">•</span>
+          <span>LINK WITH FOUWAD</span>
+          <span class="marquee-dot">•</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="newsletter">
+      <div class="container">
+        <div class="newsletter-inner">
+          <h3 class="newsletter-title">Join the newsletter and dream bigger</h3>
+          <p class="newsletter-desc">Get early access to new drops and 10% off your first order.</p>
+          <form id="newsletterForm" class="newsletter-form" action="#" method="post">
+            <input type="email" name="email" placeholder="Your email" required class="newsletter-input" />
+            <button type="submit" class="btn btn-primary">Subscribe</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-trust">
+          <span class="footer-trust-item">Free delivery over ₵500</span>
+          <span class="footer-trust-item">Secure payment</span>
+          <span class="footer-trust-item">Easy returns</span>
+        </div>
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="#" class="logo"><span class="logo-text">FOUWAD</span></a>
+            <p class="footer-tagline">Premium football jerseys for the next generation.</p>
+          </div>
+          <div class="footer-links-col">
+            <h4>Shop</h4>
+            <a href="#shop">All Jerseys</a>
+            <a href="#collections">Collections</a>
+          </div>
+          <div class="footer-links-col">
+            <h4>Help</h4>
+            <a href="#">Contact</a>
+            <a href="#">Shipping</a>
+            <a href="#">Returns</a>
+            <a href="#">FAQ</a>
+          </div>
+          <div class="footer-links-col">
+            <h4>Follow</h4>
+            <a href="#" aria-label="Instagram">Instagram</a>
+            <a href="#" aria-label="Twitter">Twitter</a>
+          </div>
+        </div>
+        <nav class="footer-legal">
+          <a href="#">About us</a>
+          <a href="#">Terms & conditions</a>
+          <a href="#">Return policy</a>
+          <a href="#">Privacy policy</a>
+          <a href="#">Legal notice</a>
+        </nav>
+        <p class="footer-copy">© FOUWAD. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <button type="button" id="backToTop" class="back-to-top" aria-label="Back to top">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15l-6-6-6 6"/></svg>
+    </button>
+  </div>
+
+  <!-- Cart drawer -->
+  <div id="cartDrawer" class="cart-drawer">
+    <div class="cart-drawer-backdrop" id="cartBackdrop"></div>
+    <div class="cart-drawer-panel">
+      <div class="cart-drawer-header">
+        <h3>Your Cart</h3>
+        <button type="button" class="cart-close" id="cartClose" aria-label="Close cart">&times;</button>
+      </div>
+      <div class="cart-drawer-items" id="cartItems">
+        <p class="cart-empty" id="cartEmpty">Your cart is empty.</p>
+      </div>
+      <div class="cart-drawer-footer">
+        <div class="cart-total">
+          <span>Total</span>
+          <span id="cartTotal">₵0</span>
+        </div>
+        <button type="button" class="btn btn-primary btn-block" id="checkoutBtn">Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
